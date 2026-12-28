@@ -1,16 +1,11 @@
-# React + Vite
+# Gen Nova
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React and Vite chat app deployed at https://gen-nova.onrender.com/.
 
-Currently, two official plugins are available:
+Use Node 22.12+ or 24. Run `npm ci`, then `npm run dev`. Run `npm run lint`, `npm test` and `npm run build` before publishing. Render serves `dist` from the main branch.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The first local message downloads quantized HuggingFaceTB/SmolLM2-135M-Instruct and a WebAssembly runtime. The browser processes local messages in a worker. This small model is best for short questions. Download time and available memory vary by device.
 
-## React Compiler
+For optional cloud chat, enter your own OpenRouter key in Settings. Reload to forget it. OpenRouter receives the last 11 messages and any current attachment and selects a free model. Availability and rate limits vary. Never put credentials in Vite environment variables. Voice input uses browser speech recognition where supported.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Up to 50 conversations stay in local browser storage. Images are not saved. Delete individual chats from the sidebar.

@@ -1,13 +1,15 @@
 import React, { useContext, useRef, useEffect } from 'react'
 import './main.css'
 import { assets } from '../../assets/assets.js'
-import { context } from '../../contex/context.jsx';
+import { context } from '../../contex/chatContext.js';
+
+import InputTools from './InputTools'
 
 const Main = () => {
   const {
     input, setInput,
     onSent,
-    loading, error,
+    loading, error, status, apiKey, image, setImage, setPanel, setError,
     currentMessages,
     suggestions,
     newChat,
@@ -30,7 +32,7 @@ const Main = () => {
   };
 
   const handleKey = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       handleSend();
     }
@@ -41,14 +43,14 @@ const Main = () => {
       {/* ── Top Navigation ── */}
       <header className="main-header-elite">
         <div className="header-left">
-          <p className="breadcrumb">Workspace / Gen-Nova Pro</p>
+          <p className="breadcrumb">Workspace / Gen-Nova</p>
         </div>
         <div className="header-right">
           <button className="header-icon-btn-elite" onClick={newChat} title="New Chat">
             <img src={assets.plus_icon} alt="+" />
           </button>
           <div className="user-pill-elite">
-            <span>Dev_User</span>
+            <span>{apiKey ? 'OpenRouter' : 'On device'}</span>
             <img src={assets.user_icon} alt="User" />
           </div>
         </div>
@@ -67,12 +69,12 @@ const Main = () => {
 
             <div className="suggestion-grid">
               {suggestions.map((s, i) => (
-                <div key={i} className="elite-glass-card suggestion-card" onClick={() => { setInput(s.prompt); onSent(s.prompt); }}>
+                <button key={i} className="elite-glass-card suggestion-card" onClick={() => { onSent(s.prompt); }}>
                   <div className="card-top">
                     <span className="card-icon">{s.icon}</span>
                   </div>
                   <p>{s.prompt}</p>
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -88,7 +90,7 @@ const Main = () => {
                     </div>
                   )}
                   <div className="text-bubble">
-                    <p dangerouslySetInnerHTML={{ __html: msg.text.replace(/\n/g, '<br/>') }} />
+                    <p>{msg.hasImage && <small>Image attached<br /></small>}{msg.text}</p>
                   </div>
                 </div>
               </div>
@@ -107,6 +109,9 @@ const Main = () => {
                 </div>
               </div>
             )}
+            {loading && <p role="status">{status}</p>}
+            {!loading && !input && !image && currentMessages.at(-1)?.role === "model" && !currentMessages.at(-2)?.hasImage && currentMessages.at(-2)?.role === "user" &&
+              <button className="retry" onClick={() => onSent(currentMessages.at(-2).text, true)}>Regenerate</button>}
             <div ref={chatEndRef} />
           </div>
         )}
@@ -115,16 +120,15 @@ const Main = () => {
       {/* ── Fixed Bottom Input ── */}
       <footer className="input-section">
         <div className="input-outer-container">
+          {error && <p role="alert">{error}</p>}
+          {image && <button disabled={loading} className="retry" onClick={() => setImage('')}>Remove image ×</button>}
           <div className="elite-input-panel">
-            <div className="input-tools">
-              <button className="tool-btn"><img src={assets.gallery_icon} alt="" /></button>
-              <button className="tool-btn"><img src={assets.mic_icon} alt="" /></button>
-            </div>
+            <InputTools {...{ apiKey, setImage, setPanel, setError, setInput, loading }} />
             <textarea
               ref={inputRef}
-              rows={1}
-              placeholder="Message Gen-Nova Elite..."
-              value={input}
+              rows={1} disabled={loading} aria-label="Message"
+              placeholder="Message Gen-Nova..."
+              value={loading ? '' : input}
               onChange={(e) => {
                 setInput(e.target.value);
                 e.target.style.height = 'auto';
@@ -134,13 +138,14 @@ const Main = () => {
             />
             <button 
               className={`elite-send-btn ${input.trim() ? 'ready' : ''}`} 
-              onClick={handleSend}
-              disabled={loading}
+              aria-label={loading ? 'Stop' : 'Send'}
+              onClick={loading ? stopGeneration : handleSend}
+              disabled={!loading && !input.trim()}
             >
-              {loading ? <div className="stop-icon" onClick={stopGeneration} /> : <img src={assets.send_icon} alt="Send" />}
+              {loading ? <div className="stop-icon" /> : <img src={assets.send_icon} alt="Send" />}
             </button>
           </div>
-          <p className="footer-disclaimer">Gen-Nova Pro is designed for high-stakes verification. Validate key information.</p>
+          <p className="footer-disclaimer">{apiKey ? 'Messages and attachments go to OpenRouter. Check important answers.' : 'On-device AI · The first message downloads a model. Check important answers.'}</p>
         </div>
       </footer>
     </main>

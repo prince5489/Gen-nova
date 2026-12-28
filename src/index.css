@@ -32,3 +32,47 @@
   --elite-accent: #b08968;        /* Soft gold */
   --elite-accent-glow: 0 0 10px rgba(176, 137, 104, 0.2);
 }
+* { font-family: Outfit, system-ui, sans-serif; }
+button { color: inherit; }
+button:disabled { cursor: default; }
+.sidebar-elite, .main-workspace-elite { height: 100dvh; min-width: 0; }
+.sidebar-elite, .elite-send-btn, .main-header-elite, .input-section { flex-shrink: 0; }
+.sidebar-elite button.footer-item, .sidebar-elite button.menu-wrapper { border: 0; background: transparent; }
+.sidebar-elite button:hover, .tool-btn[aria-pressed=true] { background: #eee8e2; }
+.settings {
+  position: fixed; inset: 0; margin: auto; width: min(400px, 92vw);
+  max-height: 90dvh; overflow: auto; padding: 28px; color: var(--elite-text-primary);
+  border-radius: 16px; border: 1px solid #ddd; box-shadow: 0 15px 80px #0003;
+}
+.settings p { margin: 14px 0; line-height: 1.55; }
+.settings input { width: 100%; padding: 10px; margin: 8px 0 16px; }
+.settings button, .retry { border: 1px solid #ccc; padding: 8px 14px; background: white; border-radius: 10px; cursor: pointer; }
+.settings .close { float: right; }
+.retry { align-self: flex-start; margin-bottom: 8px; }
+[role=alert] { color: #9b2918; margin-bottom: 10px; }
+.stop-icon { background: #222; width: 16px; height: 16px; border-radius: 3px; }
+.elite-input-panel textarea, .text-bubble { min-width: 0; }
+.text-bubble p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.suggestion-card { text-align: left; }
+.chat-stream { padding-bottom: 8px; }
+@media(max-width: 740px) {
+  #root { min-height: 100dvh; padding-left: 54px; }
+  #root .sidebar-elite { position: fixed; left: 0; top: 0; }
+  #root .sidebar-elite.collapsed { width: 54px; padding: 15px 5px; }
+  #root .sidebar-elite.extended { width: min(280px, 90vw); box-shadow: 0 8px 32px #0002; }
+  .sidebar-elite .item-delete { opacity: 1; }
+  .main-workspace-elite .main-header-elite { padding: 0 10px; height: 56px; }
+  .main-header-elite .user-pill-elite { display: none; }
+  .main-workspace-elite .content-area-elite { padding: 16px 10px; }
+  .content-area-elite .welcome-view { margin-top: 12px; }
+  .welcome-view .hero-section { margin-bottom: 20px; }
+  .hero-section .hero-title { font-size: 26px; margin-bottom: 10px; }
+  .welcome-view .suggestion-grid { grid-template-columns: 1fr; gap: 10px; }
+  .suggestion-grid .suggestion-card { padding: 12px; display: flex; gap: 10px; }
+  .main-workspace-elite .input-section { padding: 8px 6px 14px; }
+  .input-section .elite-input-panel { padding: 5px; gap: 2px; }
+  .input-tools .tool-btn { padding: 5px; }
+  .input-section textarea { font-size: 16px; padding: 8px 4px; }
+  .message-row .message-box { max-width: 100%; gap: 4px; }
+  .message-box .text-bubble { padding: 8px; }
+}
